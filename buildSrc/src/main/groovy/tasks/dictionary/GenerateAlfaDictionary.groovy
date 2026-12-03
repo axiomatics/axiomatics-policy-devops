@@ -44,7 +44,7 @@ abstract class GenerateAlfaDictionary extends DefaultTask implements GitGuarded 
         out.parentFile.mkdirs()
 
         def yaml = new Yaml()
-        Map<String, Map> attributes = yaml.load(inputFile.get().asFile.newInputStream())
+        Map<String, Map> attributes = inputFile.get().asFile.withInputStream { yaml.load(it) as Map<String, Map> }
 
         // Group by namespace (YAML key minus last dot-segment = attribute name)
         def byNamespace = new LinkedHashMap<String, List<Map>>()
