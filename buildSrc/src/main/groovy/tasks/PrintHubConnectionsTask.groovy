@@ -2,6 +2,7 @@ package tasks
 
 import com.axiomatics.apd.authhub.exception.AuthHubException
 import com.axiomatics.apd.authhub.model.ContentType
+import com.axiomatics.apd.authhub.services.HubInfoService
 import extensions.AlfaExtension
 import groovy.json.JsonSlurper
 import org.gradle.api.DefaultTask
@@ -12,7 +13,7 @@ import remote.RemoteConnection
 import remote.RemoteTasks
 
 /**
- * Prints, for every remote, the settings an ADS needs to load the remote's domain (client id, token URI, domain URL;
+ * Prints, for every remote, the AuthHub version (AuthHub remotes; "unknown" before AuthHub 26.2.1), the settings an ADS needs to load the remote's domain (client id, token URI, domain URL;
  * never the secret), then downloads the domain and prints its identity and metadata. A remote that cannot be reached
  * is reported and the others are still printed; the task fails at the end. A domain not pushed yet is no failure.
  */
@@ -63,6 +64,9 @@ abstract class PrintHubConnectionsTask extends DefaultTask {
             logger.lifecycle(field("token-uri", remote.tokenUrl))
         }
         remote.withClient { client ->
+            if (remote.hub) {
+                logger.lifecycle(field("authhub-version", authHubVersion(client)))
+            }
             def domainManager = remote.domainManager(client)
             logger.lifecycle(field("path", domainManager.getDomainDocumentUrl(remote.domainName)))
             String document
@@ -80,6 +84,20 @@ abstract class PrintHubConnectionsTask extends DefaultTask {
             (domain.metadata ?: [:]).each { key, value ->
                 logger.lifecycle(field("domain-metadata", "${key}: ${value}"))
             }
+        }
+    }
+
+    // Never fails the remote: the version is informative, the domain below is what is checked.
+    protected String authHubVersion(client) {
+        try {
+            return new HubInfoService(client).productVersion ?: "unknown"
+        } catch (AuthHubException e) {
+            logger.debug("Cannot read the AuthHub version", e)
+            return "unknown (http ${e.httpStatus})"
+        } catch (Exception e) {
+            logger.debug("Cannot read the AuthHub version", e)
+            // the message can hold a whole response body
+            return "unknown (${(e.message ?: e.class.simpleName).readLines().first().take(100)})"
         }
     }
 

@@ -128,8 +128,7 @@ abstract class BuildAuthZDomainTask extends DefaultTask {
         mapFile.deleteOnExit()
         try {
             Yaml yaml = new Yaml();
-            final FileWriter writer = new FileWriter(mapFile, StandardCharsets.UTF_8, false);
-            yaml.dump(metadataMap, writer);
+            mapFile.withWriter(StandardCharsets.UTF_8.name()) { yaml.dump(metadataMap, it) }
             logger.info("Wrote metadatamap to " + mapFile + ": ${mapFile.readLines()} ")
         } catch (Exception e) {
             throw new RuntimeException("Failed to write metadata file to " + mapFile,e);

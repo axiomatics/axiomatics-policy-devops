@@ -56,22 +56,22 @@ configurations.all {
 
 dependencies {
 
-    compileOnly "com.axiomatics.alfa.test:axiomatics-policy-devops-bundle:26.2.1"
+    compileOnly "com.axiomatics.alfa.test:axiomatics-policy-devops-bundle:26.2.2"
 
-    testImplementation(platform("org.junit:junit-bom:5.14.4"))
+    testImplementation(platform("org.junit:junit-bom:5.14.5"))
     testImplementation('org.junit.jupiter:junit-jupiter')
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
-    testRuntimeOnly 'ch.qos.logback:logback-classic:1.6.6'
+    testRuntimeOnly 'ch.qos.logback:logback-classic:1.6.8'
     testImplementation group: 'org.hamcrest', name: 'hamcrest', version: '3.0'
-    testImplementation "com.axiomatics.alfa.test:axiomatics-policy-devops-bundle:26.2.1"
+    testImplementation "com.axiomatics.alfa.test:axiomatics-policy-devops-bundle:26.2.2"
 
     domTool(group: 'com.axiomatics.domtool', name: 'domtool', version: '0.15.0')
     domTool(group: 'com.axiomatics.domtool', name: 'domtool-lib', version: '0.15.0')
 
-    adsCompile "com.axiomatics.access-decision-service:ads-service:2.2.3"
+    adsCompile "com.axiomatics.access-decision-service:ads-service:26.2.2"
 
     adsRuntimeV1 "com.axiomatics.access-decision-service:access-decision-service:1.17.1"
-    adsRuntimeV2 "com.axiomatics:access-decision-service:26.2.0"
+    adsRuntimeV2 "com.axiomatics:access-decision-service:26.2.2"
 
     pipAds1 "com.axiomatics.attribute-connectors.http:http-attribute-connector:5.5.2@jar"
     pipAds1 "com.axiomatics.attribute-connectors.parser:parser-attribute-connectors:1.1.1@jar"
